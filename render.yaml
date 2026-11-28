@@ -60,6 +60,7 @@ services:
   - type: keyvalue
     name: new-stranger-redis
     plan: free
+    ipAllowList: []
 
 databases:
   - name: new-stranger-db
