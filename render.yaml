@@ -2,9 +2,8 @@ services:
   - type: web
     name: new-stranger-api
     runtime: node
-    plan: starter
+    plan: free
     buildCommand: npm ci
-    preDeployCommand: npm run migrate
     startCommand: npm start
     healthCheckPath: /health
     envVars:
@@ -28,17 +27,23 @@ services:
       - key: JWT_REFRESH_SECRET
         generateValue: true
       - key: STORAGE_PROVIDER
-        value: s3
+        value: cloudinary
+      - key: CLOUDINARY_CLOUD_NAME
+        value: ""
+      - key: CLOUDINARY_API_KEY
+        value: ""
+      - key: CLOUDINARY_API_SECRET
+        value: ""
       - key: S3_REGION
         value: auto
       - key: S3_ENDPOINT
-        sync: false
+        value: ""
       - key: S3_BUCKET
-        sync: false
+        value: new-stranger-media
       - key: S3_ACCESS_KEY_ID
-        sync: false
+        value: ""
       - key: S3_SECRET_ACCESS_KEY
-        sync: false
+        value: ""
       - key: S3_FORCE_PATH_STYLE
         value: "true"
       - key: MIN_AGE
@@ -54,11 +59,10 @@ services:
 
   - type: keyvalue
     name: new-stranger-redis
-    plan: starter
-    maxmemoryPolicy: noeviction
+    plan: free
 
 databases:
   - name: new-stranger-db
-    plan: starter
+    plan: free
     databaseName: new_stranger
     user: new_stranger_user
